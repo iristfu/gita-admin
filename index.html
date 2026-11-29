@@ -144,6 +144,7 @@ select.chip option { color: #2A1F7A; background: #fff; }
     <section class="card" aria-labelledby="tour-h"><h2 id="tour-h">The welcome tour</h2><p class="ask">Where do new people stop? Each bar is how many reached that screen.</p><div id="tour"></div></section>
     <section class="card" aria-labelledby="time-h"><h2 id="time-h">Where time goes</h2><p class="ask">Which parts of the app people actually spend time in.</p><div id="time"></div></section>
     <section class="card" aria-labelledby="do-h"><h2 id="do-h">What people do</h2><p class="ask">How often people use each practice, and how long it holds them.</p><div class="tiles" id="do"></div></section>
+    <section class="card" aria-labelledby="ver-h"><h2 id="ver-h">Which version people are on</h2><p class="ask">How many people have the latest build, who is still on an older one, and how fast people update.</p><div id="ver"></div></section>
     <section class="card" aria-labelledby="qs-h"><h2 id="qs-h">Questions to bring to this page</h2><ul class="qs" id="qs"></ul></section>
   </div>
   <div id="costs">
@@ -367,7 +368,7 @@ function renderUsage() {
   const u = data.usage;
   if (!u || u.state === 'off' || u.state === 'error') {
     $('era').replaceChildren(h('strong', {}, u?.state === 'error' ? 'Couldn’t read usage' : 'Usage isn’t connected'), h('p', { class: 'soft' }, u?.message ?? 'Fill in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local, then restart.'));
-    for (const id of ['people', 'daily', 'back', 'tour', 'time', 'do']) $(id).replaceChildren();
+    for (const id of ['people', 'daily', 'back', 'tour', 'time', 'do', 'ver']) $(id).replaceChildren();
     return;
   }
   const start = niceDay(u.trackingStart);
@@ -406,13 +407,29 @@ function renderUsage() {
   } else {
     renderTour(p); renderTime(p); renderDo(p);
   }
+  renderVersions(u.versions);
   $('qs').replaceChildren(...[
     ['Where do new people stop in the welcome tour? Is Sign in with Apple costing us people?', 'tour-h'],
     ['Do people come back the next day, and a week later? Is that getting better since the last build?', 'back-h'],
     ['Which practice holds people longest: talking to Gita, meditating, or reading?', 'time-h'],
     ['Do people finish their meditations, or stop part way? How long are calls?', 'do-h'],
     ['How many people see the plans, and how many start a trial?', 'do-h'],
+    ['How many people are on the latest build, and how long do updates take to reach them?', 'ver-h'],
   ].map(([q, id]) => h('li', {}, h('a', { href: '#' + id }, q))));
+}
+
+function renderVersions(v) {
+  if (!v || !v.builds.length) return $('ver').replaceChildren(empty('Nothing yet', 'This fills in as people open the app.'));
+  const name = (b) => `Build ${b.build}` + (b.version ? ` (${b.version})` : '');
+  const latest = v.builds[0];
+  $('ver').replaceChildren(
+    h('p', {}, h('b', {}, `${pct(v.onLatest, v.active)} on the latest build`), `, ${name(latest).replace('Build', 'build')}. That’s ${v.onLatest} of the ${v.active} ${v.active === 1 ? 'person' : 'people'} who opened Gita in the last 30 days, counted by their latest launch.`),
+    h('div', { class: 'hrows' }, ...v.builds.filter((b) => b.now).map((b) => hrow(name(b), `first opened ${niceDay(b.firstSeen)}`, b.now / Math.max(1, v.active), pct(b.now, v.active), `${b.now} ${b.now === 1 ? 'person' : 'people'}`))),
+    h('h3', {}, 'How fast people update'),
+    h('div', { class: 'hrows' }, ...v.builds.filter((b, i) => i < v.builds.length - 1 || b.in7.base).slice(0, 8).map((b) => b.in7.base
+      ? hrow(name(b), b.medianDays === null ? null : `half of those who updated did within ${b.medianDays} ${b.medianDays === 1 ? 'day' : 'days'}`, b.in7.back / b.in7.base, pct(b.in7.back, b.in7.base), `of ${b.in7.base} updated within a week`)
+      : hrow(name(b), `first opened ${niceDay(b.firstSeen)}`, 0, 'too soon', 'a week hasn’t passed'))),
+    h('p', { class: 'soft' }, `Updated means someone already using Gita on an older build opened this one, or a later one, within 7 days of the first person opening it. Build 62 didn’t send its number, so launches without one count as 62.`));
 }
 
 function renderTour(p) {
