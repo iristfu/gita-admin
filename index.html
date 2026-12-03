@@ -126,6 +126,28 @@ select.chip option { color: #2A1F7A; background: #fff; }
 @media (max-width: 860px) { .tbl { grid-template-columns: 100px 54px repeat(3, minmax(0, 1fr)); font-size: 13px; } .tbl .cell small { display: none; } .vs { grid-template-columns: 1fr; } .vs .th { display: none; } .vs .lab { margin-top: 10px; } }
 @media (max-width: 860px) { .hrow { grid-template-columns: 1fr; gap: 6px; padding: 8px 0; } .pair { grid-template-columns: 1fr; } }
 
+.means { margin: 18px 0 0; padding: 12px 16px; border-left: 4px solid var(--haldi); background: var(--wash); border-radius: 0 12px 12px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: var(--soft); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 8px; }
+.split2 .hrow { grid-template-columns: 1fr auto; row-gap: 6px; min-height: 0; padding: 4px 0; } .split2 .hrow .track { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+.split2 h3, .card h3 { margin: 18px 0 4px; font-size: 15px; }
+table.t { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.t th { text-align: left; font-weight: 500; color: var(--soft); font-size: 13px; padding: 8px 10px 8px 0; }
+.t td { border-top: 1px solid var(--line); padding: 10px 10px 10px 0; vertical-align: middle; }
+.t td.n, .t th.n { text-align: right; }
+.t small { color: var(--soft); }
+.good { color: #1E8A4C; font-weight: 600; } .bad { color: var(--speaks); font-weight: 600; }
+.mini { display: flex; height: 10px; width: 140px; gap: 1px; border-radius: 3px; overflow: hidden; background: var(--wash); }
+.mini i { display: block; height: 100%; }
+details.ref summary { cursor: pointer; list-style: none; display: grid; gap: 4px; }
+details.ref summary::-webkit-details-marker { display: none; }
+details.ref summary h2::after { content: ' ›'; color: var(--soft); } details.ref[open] summary h2::after { content: ' ⌄'; }
+select.pick { font: inherit; border: 1.5px solid var(--soft); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--ink); }
+.ifrow { display: grid; grid-template-columns: 220px 1fr 220px; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.ifrow .val b { font-size: 18px; } .ifrow .val small { display: block; color: var(--soft); }
+@media (max-width: 860px) { .split2 { grid-template-columns: 1fr; } .ifrow { grid-template-columns: 1fr; gap: 8px; } .t .hide-s { display: none; } }
+
 @media (max-width: 860px) {
   .stage.next::after { display: none; } .stage { padding-right: 0; }
   main { padding: 28px 16px 48px; } .card { padding: 20px; }
@@ -194,19 +216,26 @@ select.chip option { color: #2A1F7A; background: #fff; }
     <section class="card" aria-labelledby="ver-h"><h2 id="ver-h">Which version people are on</h2><div id="ver"></div></section>
   </div>
   <div id="costs">
-  <section class="card" id="money" aria-label="Spend"></section>
-  <section class="card" aria-labelledby="where">
-    <div class="bar">
-      <h2 id="where"></h2>
-      <div class="tools"><button class="link" id="reset" hidden>Reset</button><div class="seg" id="cache" role="group" aria-label="Cached Gita"></div></div>
-    </div>
-    <div class="grid" id="live"></div>
-    <p class="note" id="note"></p>
-  </section>
-  <section class="card" aria-labelledby="made-h">
-    <h2 id="made-h"></h2>
-    <div class="grid two" id="made"></div>
-  </section>
+    <div class="era" id="source"></div>
+    <section class="card" aria-labelledby="spent-h">
+      <div class="bar"><h2 id="spent-h">What we spent</h2><div class="seg" id="split" role="group" aria-label="Split by"></div></div>
+      <div id="spent"></div>
+    </section>
+    <section class="card" aria-labelledby="person-h"><h2 id="person-h">What a person costs</h2><p class="ask" id="person-ask"></p><div id="person"></div></section>
+    <section class="card" aria-labelledby="plans-h">
+      <div class="bar"><h2 id="plans-h">Does each plan cover its people?</h2><div class="seg" id="cut" role="group" aria-label="Apple’s cut"></div></div>
+      <p class="ask" id="plans-ask"></p><div id="plans"></div>
+    </section>
+    <section class="card" aria-labelledby="fixed-h"><h2 id="fixed-h">Fixed costs</h2><p class="ask">What we pay whoever uses the app, and what that comes to for each person.</p><div id="fixed"></div></section>
+    <section class="card" aria-labelledby="if-h"><h2 id="if-h">What would change the picture</h2><p class="ask">Swap one thing and see the last 30 days again. Modelled from the catalog’s prices, so read it as about.</p><div id="whatif"></div></section>
+    <details class="card ref">
+      <summary><h2 id="where">What each AI use costs</h2><span class="ask">One use at typical sizes, the model behind it, and what’s made ahead of time</span></summary>
+      <div class="bar" style="margin-top:16px"><span></span><div class="tools"><button class="link" id="reset" hidden>Reset</button><div class="seg" id="cache" role="group" aria-label="Cached Gita"></div></div></div>
+      <div class="grid" id="live"></div>
+      <p class="note" id="note"></p>
+      <h2 id="made-h" style="margin-top:32px"></h2>
+      <div class="grid two" id="made"></div>
+    </details>
   </div>
 </main>
 <div id="tip" role="status"></div>
@@ -246,7 +275,7 @@ const usd = (n) => (n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$'
 const cents = (n) => (n >= 1 ? usd(n) : (n * 100 >= 10 ? Math.round(n * 100) : (n * 100).toFixed(1)) + '¢');
 const niceDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-const state = { view: 'usage', range: 30, period: 'all', cold: false, picks: {} };
+const state = { view: 'usage', range: 30, period: 'all', cold: false, picks: {}, split: 'use', cut: 'standard', whatif: {} };
 let data;
 
 function seg(el, options, get, set) {
@@ -267,57 +296,6 @@ function showTip(e, value, lines) {
 }
 const hideTip = () => { tip.style.opacity = 0; };
 const tipped = (value, lines) => ({ onpointerenter: (e) => showTip(e, value, lines), onpointerleave: hideTip, onfocus: (e) => showTip(e, value, lines), onblur: hideTip });
-
-function renderMoney() {
-  const { state: mode, days, message } = data.spend;
-  $('badge').replaceChildren(...(mode === 'sample' ? [h('span', { class: 'badge' }, 'Sample data')] : []));
-  $('range').hidden = !days.length;
-  if (!days.length) {
-    $('money').replaceChildren(h('div', { class: 'off' },
-      h('strong', {}, mode === 'error' ? 'Couldn’t read spend' : 'Spend isn’t connected'),
-      h('p', {}, mode === 'error' ? message : 'Fill in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local, then restart.')));
-    return;
-  }
-  const shown = days.slice(-state.range);
-  const sum = (k) => shown.reduce((n, d) => n + d[k], 0);
-  const total = sum('usd'), turns = sum('turns');
-  const fact = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, v));
-  $('money').replaceChildren(h('div', { class: 'money' },
-    h('div', {},
-      h('div', { class: 'hero' }, usd(total)),
-      h('div', { class: 'hero-label' }, `last ${state.range} days`),
-      h('dl', { class: 'facts' },
-        fact('Today', usd(days.at(-1).usd)),
-        fact('Turns', turns.toLocaleString('en-US')),
-        fact('Per turn', turns ? cents(total / turns) : '–'),
-        fact('Voice', sum('voiceMinutes').toLocaleString('en-US') + ' min'))),
-    h('div', { class: 'plot', id: 'plot' })));
-  $('plot').append(plot(shown, $('plot').clientWidth));
-}
-
-function plot(days, W) {
-  const H = 230, L = 44, B = 26, T = 8;
-  const max = Math.max(...days.map((d) => d.usd));
-  const raw = (max || 1) / 3, mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= raw);
-  const top = step * Math.max(1, Math.ceil((max || 1) / step)), y = (v) => T + (H - T - B) * (1 - v / top);
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Spend per day for ${days.length} days` });
-  for (let v = 0; v <= top + step / 2; v += step) {
-    svg.append(s('line', { x1: L, x2: W, y1: y(v), y2: y(v), stroke: 'var(--line)' }),
-      s('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, '$' + (step < 1 ? v.toFixed(2) : v)));
-  }
-  const band = (W - L) / days.length, w = Math.min(24, Math.max(2, band - 2));
-  days.forEach((d, i) => {
-    const x = L + i * band + (band - w) / 2, hgt = y(0) - y(d.usd), r = Math.min(4, w / 2, hgt);
-    svg.append(s('rect', { class: 'hit', x: L + i * band, y: T, width: band, height: H - T - B, tabindex: 0, 'aria-label': `${niceDay(d.day)} ${usd(d.usd)}`,
-      ...tipped(usd(d.usd), [niceDay(d.day), `${d.turns} turns, ${d.voiceMinutes} voice min`, `${d.people} people`]) }));
-    svg.append(s('path', { class: 'col', 'pointer-events': 'none', d: hgt > 0 ? `M${x} ${y(0)}V${y(d.usd) + r}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z` : '' }));
-  });
-  const every = Math.max(1, Math.round(days.length / (W < 500 ? 3 : 5)));
-  days.forEach((d, i) => { if (i % every === 0 && i < days.length - every / 2) svg.append(s('text', { x: L + i * band + band / 2, y: H - 6, 'text-anchor': i ? 'middle' : 'start' }, niceDay(d.day))); });
-  if (days.length > 7) svg.append(s('text', { x: W, y: H - 6, 'text-anchor': 'end' }, niceDay(days.at(-1).day)));
-  return svg;
-}
 
 const find = (list, id) => list.find((x) => x.id === id);
 /** What each stage of one use costs, with the picked models (or the app's own). */
@@ -387,6 +365,209 @@ function renderMade() {
     h('div', { class: 'cost' }, h('div', { class: 'stack' }, h('i', { style: `background:var(--soft);width:${(m.usd / max) * 100}%` })), h('div', { class: 'price' }, cents(m.usd))))));
 }
 
+
+// ---- Costs (admin_costs.ts): spend per day, and each person's last 30 days without ids ----
+const USES = {
+  call: ['Calls', 'var(--speaks)'], ptt: ['Voice messages', '#F07AA8'], chat: ['Typed chat', 'var(--thinks)'], memory: ['Remembering you', '#9C8FF0'],
+  title: ['Chat titles', '#C9C2EE'], listen: ['Listen to a reply', 'var(--hears)'], verse: ['Verses read aloud', '#F2B65A'],
+  meditation: ['Meditations', '#1E8A4C'], chapters: ['Chapter recordings', '#5FB07F'], unknown: ['Not split yet', 'var(--soft)'], other: ['Other', '#8C86B0'],
+};
+const VENDORS = {
+  openrouter: ['OpenRouter (Gemini)', 'var(--thinks)'], anthropic: ['Anthropic (Opus)', '#9C8FF0'], elevenlabs: ['ElevenLabs', 'var(--speaks)'],
+  cartesia: ['Cartesia', '#F07AA8'], deepgram: ['Deepgram', 'var(--hears)'], sarvam: ['Sarvam', '#F2B65A'], unknown: ['Not split yet', 'var(--soft)'],
+};
+const labelOf = (map, k) => map[k]?.[0] ?? k[0].toUpperCase() + k.slice(1);
+const colorOf = (map, k) => map[k]?.[1] ?? 'var(--soft)';
+/** replaceChildren, skipping empty parts. */
+const put = (el, ...kids) => el.replaceChildren(...kids.filter((k) => k !== null && k !== undefined && k !== false && k !== ''));
+const means = (...kids) => h('p', { class: 'means' }, ...kids);
+const sumDays = (days, k = 'usd') => days.reduce((n, d) => n + d[k], 0);
+const mergeBy = (days, key) => { const m = {}; for (const d of days) for (const [k, v] of Object.entries(d[key])) m[k] = (m[k] ?? 0) + v; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const q = (sorted, p) => { if (!sorted.length) return 0; const i = (sorted.length - 1) * p, lo = Math.floor(i); return sorted[lo] + (sorted[Math.ceil(i)] - sorted[lo]) * (i - lo); };
+const PLAN_NAMES = { year: 'Yearly', month: 'Monthly', week: 'Weekly', trial: 'On a free trial', none: 'No plan yet' };
+
+function renderSource(c) {
+  const sampleish = c.state === 'sample';
+  $('badge').replaceChildren(...(sampleish ? [h('span', { class: 'badge' }, 'Sample data')] : []));
+  const lines = [];
+  if (sampleish) lines.push(h('p', {}, h('b', {}, 'Made-up people, shaped like the per-person ledger.'), ' Every use is priced from the catalog at the bottom of this page. Real numbers replace it once spend_events is live.'));
+  else if (c.source === 'split') lines.push(h('p', {}, h('b', {}, 'Per-person costs are a rough split for now.'), ' The app records one spend total a day, so each day’s total is shared out by how many turns each person took. What it went on, and real vendor amounts, arrive with the per-person ledger.'));
+  else lines.push(h('p', {}, h('b', {}, `From the per-person ledger${c.ledgerStart ? `, which started ${niceDay(c.ledgerStart)}` : ''}.`),
+    c.ledgerStart && c.days[c.days.length - c.window].day < c.ledgerStart ? ` Before then each day’s total is split by turns, so it shows as not split yet.` : '',
+    c.estimated > 0.005 ? ` ${pct(c.estimated, 1)} of what it has recorded is our own estimate (units times list price), the rest is what vendors reported.` : ' Every amount it has recorded is what the vendor reported.'));
+  lines.push(h('p', { class: 'soft' }, 'Each install counts as one person here. Fixed costs (plans we pay monthly) are kept apart from spend.'));
+  $('source').replaceChildren(...lines);
+}
+
+function renderSpent(c) {
+  const shown = c.days.slice(-state.range);
+  const by = state.split === 'vendor' ? 'byVendor' : 'byUse', map = state.split === 'vendor' ? VENDORS : USES;
+  const parts = mergeBy(shown, by), total = sumDays(shown);
+  const last = (n) => sumDays(c.days.slice(-n));
+  const fact = (k, v) => h('div', {}, h('dt', {}, k), h('dd', {}, v));
+  const listOf = (rows, mapx) => h('div', { class: 'hrows' }, ...rows.map(([k, v]) => hrow(labelOf(mapx, k), null, v / (rows[0]?.[1] || 1), usd(v), pct(v, total))));
+  const known = parts.filter(([k]) => k !== 'unknown');
+  const top = known[0], knownTotal = known.reduce((n, [, v]) => n + v, 0);
+  const knownLead = knownTotal < total - 0.005 && c.ledgerStart ? `Since the ledger started ${niceDay(c.ledgerStart)}, ` : '';
+  put($('spent'), 
+    h('div', { class: 'money' },
+      h('div', {},
+        h('div', { class: 'hero' }, usd(total)), h('div', { class: 'hero-label' }, `last ${state.range} days`),
+        h('dl', { class: 'facts' }, fact('Today', usd(c.days.at(-1).usd)), fact('Last 7 days', usd(last(7))), fact('Last 30 days', usd(last(30))), fact('A day, on average', usd(total / shown.length)))),
+      h('div', {}, h('div', { class: 'plot', id: 'cplot' }), h('div', { class: 'legend' }, ...parts.map(([k]) => h('span', {}, h('i', { class: 'dot', style: `background:${colorOf(map, k)}` }), labelOf(map, k)))))),
+    h('div', { class: 'split2' },
+      h('div', {}, h('h3', {}, 'On what'), known.length ? listOf(mergeBy(shown, 'byUse'), USES) : h('p', { class: 'soft' }, 'Arrives with the per-person ledger.')),
+      h('div', {}, h('h3', {}, 'Paid to'), known.length ? listOf(mergeBy(shown, 'byVendor'), VENDORS) : h('p', { class: 'soft' }, 'Arrives with the per-person ledger.'))),
+    top ? means(h('b', {}, `${knownLead}${pct(top[1], knownTotal)} of spend goes to ${state.split === 'vendor' ? labelOf(map, top[0]) : labelOf(map, top[0]).toLowerCase()}.`), ' Savings start there; the smaller lines barely move the total.')
+      : means('Spend is ', h('b', {}, usd(total / Math.max(1, shown.length) * 30)), ' a month at this pace. Which use drives it shows up once the ledger lands.'));
+  $('cplot').append(stackPlot(shown, $('cplot').clientWidth || 700, by, map));
+}
+
+function stackPlot(days, W, by, map) {
+  const H = 230, L = 44, B = 26, T = 8;
+  const max = Math.max(...days.map((d) => d.usd));
+  const raw = (max || 1) / 3, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((x) => x >= raw);
+  const top = step * Math.max(1, Math.ceil((max || 1) / step)), y = (v) => T + (H - T - B) * (1 - v / top);
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Spend per day for ${days.length} days` });
+  for (let v = 0; v <= top + step / 2; v += step) svg.append(s('line', { x1: L, x2: W, y1: y(v), y2: y(v), stroke: 'var(--line)' }), s('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, '$' + (step < 1 ? v.toFixed(2) : v)));
+  const band = (W - L) / days.length, w = Math.min(24, Math.max(2, band - 2));
+  days.forEach((d, i) => {
+    const x = L + i * band + (band - w) / 2;
+    const parts = Object.entries(d[by]).sort((a, b) => b[1] - a[1]);
+    svg.append(s('rect', { class: 'hit', x: L + i * band, y: T, width: band, height: H - T - B, tabindex: 0, 'aria-label': `${niceDay(d.day)} ${usd(d.usd)}`,
+      ...tipped(usd(d.usd), [niceDay(d.day), `${d.people} ${d.people === 1 ? 'person' : 'people'}`, ...parts.slice(0, 4).map(([k, v]) => `${labelOf(map, k)} ${usd(v)}`)]) }));
+    const g = s('g', { 'pointer-events': 'none' });
+    let acc = 0;
+    for (const [k, v] of parts) { g.append(s('rect', { x, width: w, y: y(acc + v), height: Math.max(0, y(acc) - y(acc + v)), fill: colorOf(map, k) })); acc += v; }
+    svg.append(g);
+  });
+  const every = Math.max(1, Math.round(days.length / (W < 500 ? 3 : 5)));
+  days.forEach((d, i) => { if (i % every === 0 && i < days.length - every / 2) svg.append(s('text', { x: L + i * band + band / 2, y: H - 6, 'text-anchor': i ? 'middle' : 'start' }, niceDay(d.day))); });
+  if (days.length > 7) svg.append(s('text', { x: W, y: H - 6, 'text-anchor': 'end' }, niceDay(days.at(-1).day)));
+  return svg;
+}
+
+const mini = (byUse) => { const all = Object.values(byUse).reduce((a, b) => a + b, 0) || 1; return h('div', { class: 'mini' }, ...Object.entries(byUse).sort((a, b) => b[1] - a[1]).map(([k, v]) => h('i', { style: `background:${colorOf(USES, k)};width:${(v / all) * 100}%`, title: `${labelOf(USES, k)} ${usd(v)}` }))); };
+const topUse = (byUse) => Object.entries(byUse).sort((a, b) => b[1] - a[1]).find(([k]) => k !== 'unknown');
+
+function renderPerson(c) {
+  const ppl = c.people;
+  $('person-ask').textContent = `Everyone who used an AI feature in the last ${c.window} days, so each number is a person’s month.`;
+  if (!ppl.length) return put($('person'), empty('No one yet', 'This fills in once people chat or call.'));
+  const asc = ppl.map((p) => p.usd).sort((a, b) => a - b), all = asc.reduce((a, b) => a + b, 0);
+  const n10 = Math.max(1, Math.round(ppl.length / 10)), topSpend = ppl.slice(0, n10).reduce((a, p) => a + p.usd, 0);
+  const tile = (big, what, sub) => h('div', { class: 'tile', style: 'background:var(--wash)' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what), sub ? h('div', { class: 'sub' }, sub) : null);
+  const heavy = ppl.slice(0, n10).map((p) => topUse(p.byUse)?.[0]).filter(Boolean);
+  const heavyUse = heavy.length * 2 >= n10 ? Object.entries(heavy.reduce((m, k) => ((m[k] = (m[k] ?? 0) + 1), m), {})).sort((a, b) => b[1] - a[1])[0][0] : null;
+  put($('person'), 
+    h('div', { class: 'tiles' },
+      tile(usd(q(asc, 0.5)), 'the median person', `${ppl.length} people`),
+      tile(`${usd(q(asc, 0.25))}–${usd(q(asc, 0.75))}`, 'typical, the middle half'),
+      tile(usd(q(asc, 0.9)) + '+', 'the top 10%', `${n10} ${n10 === 1 ? 'person' : 'people'}, ${pct(topSpend, all)} of spend`),
+      tile(usd(all / ppl.length), 'the average', 'pulled up by the top')),
+    h('h3', {}, 'The most expensive people'),
+    h('table', { class: 't' },
+      h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', { class: 'n' }, 'Last 30 days'), h('th', {}, 'On what'), h('th', { class: 'hide-s' }, 'Plan'), h('th', { class: 'n hide-s' }, 'Days used'))),
+      h('tbody', {}, ...ppl.slice(0, 10).map((p, i) => h('tr', {},
+        h('td', {}, `#${i + 1}`), h('td', { class: 'n' }, h('b', {}, usd(p.usd))),
+        h('td', {}, c.source === 'split' && c.state !== 'sample' ? h('small', {}, 'not split yet') : h('div', { style: 'display:flex;gap:10px;align-items:center' }, mini(p.byUse), h('small', {}, labelOf(USES, topUse(p.byUse)?.[0] ?? 'unknown')))),
+        h('td', { class: 'hide-s' }, PLAN_NAMES[p.plan] ?? p.plan), h('td', { class: 'n hide-s' }, p.days))))),
+    means(h('b', {}, `The top 10% cost ${pct(topSpend, all)} of spend.`), heavyUse ? ` Mostly ${labelOf(USES, heavyUse).toLowerCase()}, so a fair-use limit there would touch only them.` : ' A fair-use limit would touch only them.'));
+}
+
+function renderPlans(c) {
+  const cut = data.appleCut[state.cut];
+  $('plans-ask').textContent = `What a person on each plan pays us a month after Apple keeps ${Math.round(cut * 100)}%, against what they cost. ${c.hasPlans ? '' : 'No one has a plan yet (billing isn’t wired), so each row asks how many of today’s people the plan would cover.'}`;
+  const ppl = c.people;
+  if (!ppl.length) return put($('plans'), empty('No one yet', 'This fills in once people chat or call.'));
+  const rows = data.plans.map((pl) => {
+    const take = pl.perMonth * (1 - cut);
+    const group = c.hasPlans ? ppl.filter((p) => p.plan === pl.id) : ppl;
+    const asc = group.map((p) => p.usd).sort((a, b) => a - b);
+    const covered = group.filter((p) => p.usd <= take).length;
+    return { pl, take, group, asc, covered };
+  });
+  const trial = ppl.filter((p) => p.plan === 'trial').map((p) => p.usd).sort((a, b) => a - b);
+  const worst = rows.filter((r) => r.group.length).sort((a, b) => a.covered / a.group.length - b.covered / b.group.length)[0];
+  put($('plans'), 
+    h('table', { class: 't' },
+      h('thead', {}, h('tr', {}, h('th', {}, 'Plan'), h('th', { class: 'n' }, 'We keep a month'), h('th', { class: 'n' }, c.hasPlans ? 'People' : ''), h('th', { class: 'n' }, 'Median cost'), h('th', { class: 'n hide-s' }, 'Top 10% cost'), h('th', { class: 'n' }, 'Covered'))),
+      h('tbody', {}, ...rows.map((r) => h('tr', {},
+        h('td', {}, h('b', {}, r.pl.label), h('br'), h('small', {}, r.pl.id === 'week' ? `$${r.pl.price} a week` : `$${r.pl.price} a ${r.pl.id}`)),
+        h('td', { class: 'n' }, usd(r.take)),
+        h('td', { class: 'n' }, c.hasPlans ? r.group.length : ''),
+        h('td', { class: 'n' }, r.group.length ? usd(q(r.asc, 0.5)) : '–'),
+        h('td', { class: 'n hide-s' }, r.group.length ? usd(q(r.asc, 0.9)) : '–'),
+        h('td', { class: 'n' }, r.group.length ? h('span', { class: r.covered / r.group.length >= 0.9 ? 'good' : 'bad' }, pct(r.covered, r.group.length)) : '–'))))),
+    c.hasPlans && trial.length ? h('p', { class: 'soft' }, `${trial.length} people on a free trial pay nothing yet; the median costs ${usd(q(trial, 0.5))} a month, the top 10% ${usd(q(trial, 0.9))}.`) : null,
+    worst ? means(h('b', {}, `${worst.pl.label} covers ${pct(worst.covered, worst.group.length)} of ${c.hasPlans ? 'its' : 'today’s'} people.`),
+      worst.covered < worst.group.length ? ` The other ${worst.group.length - worst.covered} cost more than the ${usd(worst.take)} we keep, so its price or a limit on heavy use needs a look.` : ' Every plan pays for its people at today’s use.') : null);
+}
+
+function renderFixed(c) {
+  const ppl = c.people.length;
+  const med = data.made.find((m) => m.id === 'meditation');
+  const rows = [
+    ...data.fixed.map((f) => [f.name, f.note, f.usdPerMonth]),
+    [`Not tied to a person, last ${c.window} days`, Object.entries(c.sharedByUse ?? {}).filter(([, v]) => v >= 0.005).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${labelOf(USES, k).toLowerCase()} ${usd(v)}`).join(', ') || 'nothing yet', c.shared],
+  ];
+  const monthly = rows.reduce((n, r) => n + r[2], 0);
+  put($('fixed'), 
+    h('table', { class: 't' },
+      h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', { class: 'n' }, 'A month'), h('th', { class: 'n' }, ppl ? `Each of ${ppl} people` : 'Per person'))),
+      h('tbody', {}, ...rows.map(([name, note, v]) => h('tr', {}, h('td', {}, h('b', {}, name), h('br'), h('small', {}, note)), h('td', { class: 'n' }, usd(v)), h('td', { class: 'n' }, ppl ? usd(v / ppl) : '–'))),
+        h('tr', {}, h('td', {}, h('b', {}, 'All fixed costs')), h('td', { class: 'n' }, h('b', {}, usd(monthly))), h('td', { class: 'n' }, h('b', {}, ppl ? usd(monthly / ppl) : '–'))))),
+    h('h3', {}, 'Made once, for everyone'),
+    h('table', { class: 't' }, h('tbody', {}, ...data.made.map((m) => h('tr', {},
+      h('td', {}, h('b', {}, m.name), h('br'), h('small', {}, m.id === 'meditation' ? `each, about ${usd(m.usd * 30)} a month when the daily run is on (it’s off now)` : m.unit)),
+      h('td', { class: 'n' }, usd(m.usd)))))),
+    means(h('b', {}, ppl ? `Fixed costs add ${usd(monthly / ppl)} a person a month at ${ppl} people.` : `Fixed costs are ${usd(monthly)} a month.`), ' They shrink per person as Gita grows', med ? `; turning daily meditations back on adds about ${usd(med.usd * 30)} a month.` : '.'));
+}
+
+/** What one use's thinking costs on a model, warm. */
+const thinkCost = (t, id) => { const p = find(data.models, id).price; return (t.cached * p.cacheRead + t.fresh * p.in + t.out * p.out) / 1e6; };
+function renderWhatIf(c) {
+  const days = c.days.slice(-30), total = sumDays(days);
+  const byUse = Object.fromEntries(mergeBy(days, 'byUse')), byVendor = Object.fromEntries(mergeBy(days, 'byVendor'));
+  if (c.source === 'split' && c.state !== 'sample') return put($('whatif'), empty('Needs the per-person ledger', 'Without knowing what each dollar went on, a swap can’t be priced from real spend.'));
+  const replyUses = data.live.filter((u) => ['call', 'ptt', 'chat'].includes(u.id));
+  const memory = data.live.find((u) => u.id === 'memory');
+  const callVoice = data.live.find((u) => u.id === 'call').speaks.id;
+  const levers = [
+    { id: 'reply', name: 'Gita’s replies on', list: data.models, now: replyUses[0].thinks.id, delta: (pick) => {
+      const now = replyUses.reduce((n, u) => n + thinkCost(u.thinks, u.thinks.id), 0), then = replyUses.reduce((n, u) => n + thinkCost(u.thinks, pick), 0);
+      return (byVendor.openrouter ?? 0) * (then / now - 1);
+    } },
+    { id: 'memory', name: 'Remembering you on', list: data.models, now: memory.thinks.id, delta: (pick) => (byUse.memory ?? 0) * (thinkCost(memory.thinks, pick) / thinkCost(memory.thinks, memory.thinks.id) - 1) },
+    { id: 'voice', name: 'Gita’s voice', list: data.speakers, now: callVoice, delta: (pick) => {
+      const a = find(data.speakers, callVoice).usdPerMinute, b = find(data.speakers, pick).usdPerMinute;
+      return (byVendor.elevenlabs ?? 0) * (b / a - 1);
+    } },
+  ];
+  const shares = Object.entries(byUse).filter(([k]) => k !== 'unknown').sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const ppl = c.people.length || 1, splitTotal = total - (byUse.unknown ?? 0);
+  put($('whatif'), 
+    ...levers.map((l) => {
+      const pick = state.whatif[l.id] ?? l.now, d = pick === l.now ? 0 : l.delta(pick), after = total + d;
+      return h('div', { class: 'ifrow' },
+        h('b', {}, l.name),
+        h('select', { class: 'pick', id: `if-${l.id}`, 'aria-label': l.name, onchange: (e) => { state.whatif[l.id] = e.target.value; render(); $(`if-${l.id}`).focus(); } },
+          ...l.list.map((o) => h('option', { value: o.id, selected: o.id === pick }, o.label + (o.id === l.now ? ' (now)' : '')))),
+        h('div', { class: 'val' }, h('b', {}, usd(after) + ' a month'), h('small', {}, pick === l.now ? 'what we spend now' : `${d >= 0 ? '+' : '−'}${usd(Math.abs(d))}, ${usd(after / ppl)} a person`)));
+    }),
+    shares.length ? means(h('b', {}, shares.map(([k, v]) => `${labelOf(USES, k)} ${pct(v, splitTotal)}`).join(', ') + '.'), byUse.unknown ? ` Shares of the spend the ledger has split so far; these are the ones to move first.` : ' Those are the shares of the last 30 days to move first.') : null);
+}
+
+function renderCosts() {
+  const c = data.costs;
+  if (!c || c.state === 'off' || c.state === 'error') {
+    $('source').replaceChildren(h('strong', {}, c?.state === 'error' ? 'Couldn’t read costs' : 'Costs aren’t connected'), h('p', { class: 'soft' }, c?.message ?? 'Fill in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local, then restart.'));
+    for (const id of ['spent', 'person', 'plans', 'fixed', 'whatif']) $(id).replaceChildren();
+    return;
+  }
+  renderSource(c); renderSpent(c); renderPerson(c); renderPlans(c); renderFixed(c); renderWhatIf(c);
+}
 
 // ---- Usage (admin_usage.ts): real phones only, totals only ----
 const SCREENS = {
@@ -637,6 +818,8 @@ function render() {
   seg($('range2'), [[7, '7 days'], [30, '30 days'], [90, '90 days']], () => state.range, (v) => { state.range = v; });
   seg($('period'), [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['all', 'Since tracking']], () => state.period, (v) => { state.period = v; });
   seg($('cache'), [[false, 'Warm'], [true, 'Cold start']], () => state.cold, (v) => { state.cold = v; });
+  seg($('split'), [['use', 'By use'], ['vendor', 'By vendor']], () => state.split, (v) => { state.split = v; });
+  seg($('cut'), [['standard', 'Apple keeps 30%'], ['small', '15%']], () => state.cut, (v) => { state.cut = v; });
   const usage = state.view === 'usage';
   $('usage').hidden = !usage; $('costs').hidden = usage;
   $('title').textContent = usage ? 'How Gita is used' : 'What Gita costs';
@@ -644,7 +827,7 @@ function render() {
     $('range').hidden = true;
     $('badge').replaceChildren(...(data.usage?.state === 'sample' ? [h('span', { class: 'badge' }, 'Sample data')] : []));
     renderUsage();
-  } else { renderMoney(); renderLive(); renderMade(); }
+  } else { $('range').hidden = false; renderCosts(); renderLive(); renderMade(); }
 }
 let width = innerWidth;
 addEventListener('resize', () => { if (data && innerWidth !== width) { width = innerWidth; render(); } });
@@ -658,7 +841,6 @@ function show(d) {
   $('lock').hidden = true;
   $('page').hidden = false;
   $('lock-again').hidden = !API;
-  $('where').textContent = 'Where AI is used';
   $('made-h').textContent = 'Made ahead of time';
   $('note').textContent = 'Estimates for one use. Pick another model to compare; it doesn’t change the app.';
   render();
@@ -693,7 +875,7 @@ if (API) {
 } else {
   fetch('/api').then((r) => r.json()).then(show).catch(() => {
     $('page').hidden = false;
-    $('money').replaceChildren(h('div', { class: 'off' }, h('strong', {}, 'The admin server isn’t running'), h('p', {}, 'Run deno task admin, then reload.')));
+    $('spent').replaceChildren(h('div', { class: 'off' }, h('strong', {}, 'The admin server isn’t running'), h('p', {}, 'Run deno task admin, then reload.')));
   });
 }
 </script>
