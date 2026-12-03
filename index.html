@@ -110,6 +110,20 @@ select.chip option { color: #2A1F7A; background: #fff; }
 .pair h3 { margin: 0 0 4px; font-size: 15px; } .pair p { margin: 0 0 10px; color: var(--soft); font-size: 13px; }
 .qs { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; } .qs a { color: var(--ink); }
 .col.before { fill: var(--soft); opacity: .55; }
+.says { margin: 10px 0 0; font-size: 17px; font-weight: 500; max-width: 760px; }
+.says .thin { display: inline-block; margin-left: 6px; background: var(--wash); color: var(--soft); border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 500; vertical-align: 2px; }
+.sub-h { margin: 28px 0 0; font-size: 15px; }
+#daily { margin-top: 24px; }
+.card .tiles .tile { background: var(--wash); }
+.tbl { display: grid; grid-template-columns: 150px 90px repeat(3, minmax(0, 1fr)); margin-top: 18px; font-variant-numeric: tabular-nums; }
+.tbl > div { padding: 10px 8px 10px 0; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.tbl > .th { color: var(--soft); font-size: 13px; border-top: 0; }
+.tbl .cell { flex: 1; } .tbl .cell small { color: var(--soft); }
+.vs { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 6px 18px; margin-top: 18px; align-items: center; }
+.vs .th { color: var(--soft); font-size: 13px; }
+.vs .pct { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; } .vs .pct .track { flex: 1; }
+.vs .pct small { color: var(--soft); white-space: nowrap; } .vs .lab { font-weight: 500; }
+@media (max-width: 860px) { .tbl { grid-template-columns: 100px 54px repeat(3, minmax(0, 1fr)); font-size: 13px; } .tbl .cell small { display: none; } .vs { grid-template-columns: 1fr; } .vs .th { display: none; } .vs .lab { margin-top: 10px; } }
 @media (max-width: 860px) { .hrow { grid-template-columns: 1fr; gap: 6px; padding: 8px 0; } .pair { grid-template-columns: 1fr; } }
 
 @media (max-width: 860px) {
@@ -137,15 +151,47 @@ select.chip option { color: #2A1F7A; background: #fff; }
   </div>
   <div id="usage" hidden>
     <div class="era" id="era"></div>
-    <div class="tiles" id="people"></div>
-    <section class="card" aria-labelledby="daily-h"><div class="bar"><h2 id="daily-h">People using Gita each day</h2><div class="seg" id="range2" role="group" aria-label="Days shown"></div></div><p class="ask">Is Gita growing, and do people use it every day?</p><div class="plot" id="daily"></div></section>
-    <section class="card" aria-labelledby="back-h"><h2 id="back-h">Do people come back?</h2><p class="ask">Of the people who started on a day, how many opened Gita again 1, 7 and 30 days later. Counted only once enough days have passed.</p><div id="back"></div></section>
-    <div class="bar" style="margin-top:40px"><h2>From tracking on</h2><div class="seg page-seg" id="period" role="group" aria-label="Period"></div></div>
-    <section class="card" aria-labelledby="tour-h"><h2 id="tour-h">The welcome tour</h2><p class="ask">Where do new people stop? Each bar is how many reached that screen.</p><div id="tour"></div></section>
-    <section class="card" aria-labelledby="time-h"><h2 id="time-h">Where time goes</h2><p class="ask">Which parts of the app people actually spend time in.</p><div id="time"></div></section>
-    <section class="card" aria-labelledby="do-h"><h2 id="do-h">What people do</h2><p class="ask">How often people use each practice, and how long it holds them.</p><div class="tiles" id="do"></div></section>
-    <section class="card" aria-labelledby="ver-h"><h2 id="ver-h">Which version people are on</h2><p class="ask">How many people have the latest build, who is still on an older one, and how fast people update.</p><div id="ver"></div></section>
-    <section class="card" aria-labelledby="qs-h"><h2 id="qs-h">Questions to bring to this page</h2><ul class="qs" id="qs"></ul></section>
+    <section class="card" aria-labelledby="grow-h">
+      <div class="bar"><h2 id="grow-h">Are we growing?</h2><div class="seg" id="range2" role="group" aria-label="Days shown"></div></div>
+      <p class="says" id="grow-says"></p>
+      <div class="tiles" id="people"></div>
+      <div class="plot" id="daily"></div>
+      <h3 class="sub-h">Each week</h3>
+      <div id="weeks"></div>
+    </section>
+    <section class="card" aria-labelledby="back-h">
+      <h2 id="back-h">Do people come back?</h2>
+      <p class="says" id="back-says"></p>
+      <div id="cohorts"></div>
+      <h3 class="sub-h">Days in a row</h3>
+      <div class="tiles" id="streaks"></div>
+    </section>
+    <section class="card" aria-labelledby="why-h">
+      <h2 id="why-h">What brings them back?</h2>
+      <p class="says" id="why-says"></p>
+      <p class="ask">Of people at least two weeks in, how many came back in their second week, by what they did in their first.</p>
+      <div id="why"></div>
+    </section>
+    <div class="bar" style="margin-top:40px"><p class="ask" style="margin:0">The next three use what people do inside the app, recorded from the tracking day on.</p><div class="seg page-seg" id="period" role="group" aria-label="Period"></div></div>
+    <section class="card" aria-labelledby="use-h">
+      <h2 id="use-h">What do people use, and what do they ignore?</h2>
+      <p class="says" id="use-says"></p>
+      <div id="use"></div>
+      <div class="tiles" id="do"></div>
+      <h3 class="sub-h">Where time goes</h3>
+      <div id="time"></div>
+    </section>
+    <section class="card" aria-labelledby="tour-h">
+      <h2 id="tour-h">Where do new people drop off?</h2>
+      <p class="says" id="tour-says"></p>
+      <div id="tour"></div>
+    </section>
+    <section class="card" aria-labelledby="pay-h">
+      <h2 id="pay-h">Who pays?</h2>
+      <p class="says" id="pay-says"></p>
+      <div id="pay"></div>
+    </section>
+    <section class="card" aria-labelledby="ver-h"><h2 id="ver-h">Which version people are on</h2><div id="ver"></div></section>
   </div>
   <div id="costs">
   <section class="card" id="money" aria-label="Spend"></section>
@@ -350,8 +396,8 @@ const SCREENS = {
   meditation: 'Guided meditation', quiz: 'Daily quiz', book: 'A book (from Home)', chapter: 'A chapter (from Home)', passage: 'A passage (from Home)',
 };
 const STEPS = {
-  goal: 'Picked a goal', account: 'Sign in with Apple', plan: 'Saw their plan', read: 'Heard a verse', talk: 'Talked to Gita', breathe: 'Breathed',
-  remember: 'Remembered it', day_one: 'Day 1 done', plans: 'Saw the plans', done: 'Finished the tour',
+  goal: 'Choosing a goal', account: 'Sign in with Apple', plan: 'Their plan', read: 'Hearing a verse', talk: 'Talking to Gita', breathe: 'Breathing',
+  remember: 'Remembering it', day_one: 'Day 1 done', plans: 'The plans', done: 'Finished the tour',
 };
 const screenName = (k) => SCREENS[k] ?? k.replace(/\/id$/, '').split('/').map((w) => w[0].toUpperCase() + w.slice(1)).join(' › ');
 const n0 = (n) => Math.round(n).toLocaleString('en-US');
@@ -364,58 +410,189 @@ const hrow = (label, sub, frac, val, valSub, before) => h('div', { class: 'hrow'
   h('div', { class: 'track' + (before ? ' before' : '') }, h('i', { style: `width:${Math.max(0, Math.min(1, frac)) * 100}%` })),
   h('div', { class: 'val' }, h('b', {}, val), valSub ? h('small', {}, ' ' + valSub) : null));
 
+const ACTION = {
+  talk: ['Talked to Gita', 'typed, a voice message or a call'], meditate: ['Meditated', 'a guided meditation or a sit'], quiz: ['Did the daily quiz', null],
+  read: ['Read', 'a chapter, passage or verse'], listen: ['Listened', 'a verse or chapter read aloud, the tour’s verse too'], remind: ['Had the reminder on', null], you: ['Opened You', 'their map, saved verses and chats'],
+};
+/** Below this many people a share swings too much to act on. */
+const ENOUGH = 20;
+/** Growth means little while nearly everyone is a tester we invited. */
+const ENOUGH_TO_GROW = 50;
+const rate = (b) => (b.base ? b.back / b.base : 0);
+const sumBack = (list) => list.reduce((t, b) => ({ base: t.base + b.base, back: t.back + b.back }), { base: 0, back: 0 });
+const people = (n) => `${n0(n)} ${n === 1 ? 'person' : 'people'}`;
+/** A plain line on what the numbers suggest, with a tag when there are too few people to lean on it. */
+function says(id, line, thin) {
+  $(id).replaceChildren(line, ...(thin ? [h('span', { class: 'thin' }, thin)] : []));
+}
+
 function renderUsage() {
   const u = data.usage;
+  const ids = ['people', 'daily', 'weeks', 'cohorts', 'streaks', 'why', 'use', 'do', 'time', 'tour', 'pay', 'ver'];
   if (!u || u.state === 'off' || u.state === 'error') {
     $('era').replaceChildren(h('strong', {}, u?.state === 'error' ? 'Couldn’t read usage' : 'Usage isn’t connected'), h('p', { class: 'soft' }, u?.message ?? 'Fill in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local, then restart.'));
-    for (const id of ['people', 'daily', 'back', 'tour', 'time', 'do', 'ver']) $(id).replaceChildren();
+    for (const id of ids) $(id).replaceChildren();
+    for (const id of ['grow', 'back', 'why', 'use', 'tour', 'pay']) $(id + '-says').replaceChildren();
     return;
   }
   const start = niceDay(u.trackingStart);
   $('era').replaceChildren(
-    h('p', {}, h('b', {}, `Tracking started ${start}`), ' with TestFlight build 62. Only real phones are counted, never our simulators or test scripts.'),
-    h('p', { class: 'soft' }, `Before ${start} we only know which days someone used Gita (a chat, a verse they met, or their saved practice), so people and comebacks go back to the first day. What people do inside the app (the tour, time on each screen, calls, meditations) starts on ${start}. Grey bars are from before tracking: read them as a floor, since days when someone only read or meditated weren’t recorded then.`));
+    h('p', {}, h('b', {}, 'Real phones only.'), ' Our simulators, test scripts and our own phones are left out.'),
+    h('p', { class: 'soft' }, `What people do inside the app is recorded from ${start} (build 62). Before that we only know which days someone used Gita and roughly what for, shown grey, so read those as a floor.`));
+  renderGrowth(u); renderBack(u); renderWhy(u);
+  const p = u.periods[state.period];
+  renderUse(p); renderTour(p); renderPay(u, p);
+  renderVersions(u.versions);
+}
 
-  const hd = u.headline;
+function renderGrowth(u) {
+  const hd = u.headline, pp = u.people ?? { total: hd.accounts, everUsed: hd.everUsed, active7: hd.active7 };
   const tile = (big, what, sub) => h('div', { class: 'tile' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what), sub ? h('div', { class: 'sub' }, ...sub) : null);
   $('people').replaceChildren(
-    tile(n0(hd.accounts), 'people with Gita on their phone'),
-    tile(n0(hd.everUsed), 'have used it at least once', [h('b', {}, pct(hd.everUsed, hd.accounts)), ' of everyone who installed']),
-    tile(n0(hd.active7), 'used it in the last 7 days'),
-    tile(n0(hd.new7), 'new in the last 7 days'));
+    tile(n0(pp.active7), 'used Gita in the last 7 days'),
+    tile(n0(hd.new7), 'new in the last 7 days'),
+    tile(n0(pp.everUsed), 'have ever used it', [`of ${people(pp.total)} who installed it`]));
+  $('daily').replaceChildren(countPlot(u.days.slice(-state.range), $('daily').clientWidth || 900, u.trackingStart));
+  const weeks = u.weeks.filter((w, i) => w.active || u.weeks.slice(0, i).some((x) => x.active));
+  const max = Math.max(1, ...weeks.map((w) => w.active));
+  $('weeks').replaceChildren(h('div', { class: 'hrows' }, ...weeks.slice().reverse().map((w, i) =>
+    hrow(i === 0 ? 'This week' : `Week of ${niceDay(w.week)}`, null, w.active / max, people(w.active), `${n0(w.new)} new`, w.week < u.trackingStart))));
+  // This week against last, by people active, and new.
+  const last7 = u.days.slice(-7), prev7 = u.days.slice(-14, -7);
+  const sum = (d, k) => d.reduce((n, x) => n + x[k], 0);
+  const nowNew = sum(last7, 'new'), thenNew = sum(prev7, 'new');
+  const [a, b] = [u.weeks.at(-2)?.active ?? 0, u.weeks.at(-3)?.active ?? 0];
+  const trend = !b ? null : a >= b * 1.1 ? 'up' : a <= b * 0.9 ? 'down' : 'flat';
+  const line = pp.everUsed < ENOUGH_TO_GROW
+    ? `${people(pp.everUsed)} have used Gita so far, nearly all Friends! testers we invited, and ${n0(pp.total - pp.everUsed)} more installed it but never used it. Growth will mean something once people find Gita on their own.`
+    : trend === 'down'
+      ? `Fewer people last week than the week before (${a} against ${b}). New people (${nowNew} this week, ${thenNew} the week before) aren’t making up for those who stop, so coming back matters more than bringing people in right now.`
+      : trend === 'up'
+        ? `More people last week than the week before (${a} against ${b}), with ${nowNew} new in the last 7 days.`
+        : `About as many people last week as the week before (${a} against ${b}), with ${nowNew} new in the last 7 days.`;
+  says('grow-says', line, pp.everUsed < ENOUGH_TO_GROW ? 'too few people to call a trend' : null);
+}
 
-  const shown = u.days.slice(-state.range);
-  $('daily').replaceChildren(countPlot(shown, $('daily').clientWidth || 900, u.trackingStart));
+function renderBack(u) {
+  const cs = u.cohorts.slice(0, 8);
+  const cell = (b) => h('div', {}, b.base ? h('div', { class: 'cell' }, h('b', {}, pct(b.back, b.base)), h('small', {}, ` ${b.back} of ${b.base}`)) : h('small', { style: 'color:var(--soft)' }, 'not yet'));
+  $('cohorts').replaceChildren(cs.length ? h('div', { class: 'tbl' },
+    h('div', { class: 'th' }, 'Started the week of'), h('div', { class: 'th' }, 'People'), h('div', { class: 'th' }, 'Next day'), h('div', { class: 'th' }, 'A week later'), h('div', { class: 'th' }, 'A month later'),
+    ...cs.flatMap((c) => [h('div', {}, niceDay(c.week)), h('div', {}, n0(c.started)), cell(c.d1), cell(c.d7), cell(c.d30)])) : empty('No one yet', 'This fills in as people start.'));
+  const st = u.streaks;
+  const tile = (big, what) => h('div', { class: 'tile' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what));
+  $('streaks').replaceChildren(tile(n0(st.now2), 'on a run of 2 days or more now'), tile(n0(st.now7), 'on a run of a week or more'), tile(n0(st.longest), 'days, the longest run anyone has had'));
+  const d1 = sumBack(u.cohorts.map((c) => c.d1)), d7 = sumBack(u.cohorts.map((c) => c.d7));
+  // Meditation and habit apps usually keep about a quarter of people the next day and under a tenth a week on.
+  const line = !d1.base ? 'No one has been around a full day yet.'
+    : `${pct(d1.back, d1.base)} come back the next day and ${d7.base ? pct(d7.back, d7.base) : 'too soon to say'} a week later. ` + (
+      rate(d1) < 0.25 ? 'Most people don’t return after the first day, so the first session and the reminder for tomorrow are where to work.'
+        : rate(d7) && rate(d7) < 0.1 ? 'People try the next day but drift off within the week, so the days after the first need a reason to open Gita.'
+          : 'That’s better than most meditation apps (about a quarter back the next day), so it’s worth bringing more people in.');
+  says('back-says', line, d1.base < ENOUGH ? `only ${people(d1.base)} so far` : null);
+}
 
-  const eraRow = (key, label, sub) => {
-    const b = u.retention.before[key], a = u.retention.after[key];
-    const line = (x, before) => x.base
-      ? hrow(before ? 'Started before tracking' : 'Started after tracking', null, x.back / x.base, pct(x.back, x.base), `${x.back} of ${x.base}`, before)
-      : hrow(before ? 'Started before tracking' : 'Started after tracking', null, 0, 'not yet', before ? '' : 'too soon to tell', before);
-    return h('div', {}, h('h3', {}, label), h('p', {}, sub), h('div', { class: 'hrows' }, line(b, true), line(a, false)));
-  };
-  $('back').replaceChildren(h('div', { class: 'pair' },
-    eraRow('d1', 'The next day', 'Came back on day 1'),
-    eraRow('d7', 'A week later', 'Came back on day 7'),
-    eraRow('d30', 'A month later', 'Came back on day 30')));
-
-  const p = u.periods[state.period];
-  const nothing = !p.funnel[0].accounts && !p.screens.length && !p.calls.count && !p.meditations.finished;
-  if (nothing) {
-    const e = () => empty('Nothing yet', `This fills in as people open build 62 (from ${start}).`);
-    $('tour').replaceChildren(e()); $('time').replaceChildren(e()); $('do').replaceChildren(e());
-  } else {
-    renderTour(p); renderTime(p); renderDo(p);
+function renderWhy(u) {
+  const w2 = u.week2;
+  const rows = u.drivers.filter((d) => d.did.base);
+  if (!w2.base) {
+    $('why').replaceChildren(empty('Not yet', 'This fills in once people have had Gita for two weeks.'));
+    return says('why-says', 'No one has had Gita two weeks yet.');
   }
-  renderVersions(u.versions);
-  $('qs').replaceChildren(...[
-    ['Where do new people stop in the welcome tour? Is Sign in with Apple costing us people?', 'tour-h'],
-    ['Do people come back the next day, and a week later? Is that getting better since the last build?', 'back-h'],
-    ['Which practice holds people longest: talking to Gita, meditating, or reading?', 'time-h'],
-    ['Do people finish their meditations, or stop part way? How long are calls?', 'do-h'],
-    ['How many people see the plans, and how many start a trial?', 'do-h'],
-    ['How many people are on the latest build, and how long do updates take to reach them?', 'ver-h'],
-  ].map(([q, id]) => h('li', {}, h('a', { href: '#' + id }, q))));
+  const max = Math.max(...rows.flatMap((d) => [rate(d.did), rate(d.didnt)]), 0.01);
+  const pc = (b) => h('div', { class: 'pct' }, h('div', { class: 'track' }, h('i', { style: `width:${(rate(b) / max) * 100}%` })), h('b', {}, b.base ? pct(b.back, b.base) : '–'), h('small', {}, `${b.back} of ${b.base}`));
+  $('why').replaceChildren(h('div', { class: 'vs' },
+    h('div', { class: 'th' }), h('div', { class: 'th' }, 'Did it in week 1, came back in week 2'), h('div', { class: 'th' }, 'Didn’t, came back'),
+    // Groups of fewer than 5 swing on one person, so they go last.
+    ...rows.sort((a, b) => (Math.min(b.did.base, b.didnt.base) >= 5) - (Math.min(a.did.base, a.didnt.base) >= 5) || (rate(b.did) - rate(b.didnt)) - (rate(a.did) - rate(a.didnt))).flatMap((d) => [
+      h('div', { class: 'lab' }, ACTION[d.action][0]), pc(d.did), pc(d.didnt)])),
+    h('p', { class: 'note' }, `${pct(w2.back, w2.base)} of everyone came back in week 2 (${w2.back} of ${w2.base}). These go together, they don’t prove one causes the other: people who were going to stay anyway may simply do more. Reminders are known from the next build on.`));
+  const fair = rows.filter((d) => d.did.base >= 5 && d.didnt.base >= 5);
+  const best = fair.sort((a, b) => (rate(b.did) - rate(b.didnt)) - (rate(a.did) - rate(a.didnt)))[0];
+  // A lift under 10 points or 1.2 times is noise at these sizes.
+  const line = !w2.back ? `None of the ${people(w2.base)} two weeks in came back in their second week, so there’s nothing to compare yet.`
+    : !best || rate(best.did) - rate(best.didnt) < 0.1 || rate(best.did) < rate(best.didnt) * 1.2
+    ? 'Nothing done in the first week stands out yet. People come back about as often whatever they tried.'
+    : `People who ${ACTION[best.action][0].toLowerCase()} in their first week came back ${rate(best.didnt) ? (rate(best.did) / rate(best.didnt)).toFixed(1) + ' times as often' : 'when no one else did'} (${pct(best.did.back, best.did.base)} against ${pct(best.didnt.back, best.didnt.base)}). Worth getting more new people to it in their first days.`;
+  says('why-says', line, w2.base < ENOUGH ? `only ${people(w2.base)} two weeks in` : null);
+}
+
+function renderUse(p) {
+  if (!p.active) {
+    $('use').replaceChildren(empty('No one yet in this period', 'Try a longer period.')); $('do').replaceChildren(); $('time').replaceChildren();
+    return says('use-says', 'No one used Gita in this period yet.');
+  }
+  const fs = p.features.slice().sort((a, b) => b.people - a.people);
+  $('use').replaceChildren(h('div', { class: 'hrows' }, ...fs.map((f) =>
+    hrow(ACTION[f.action][0], ACTION[f.action][1], f.people / p.active, pct(f.people, p.active), !f.people ? 'no one' : f.action === 'remind' ? people(f.people) : `${people(f.people)}, ${(f.days / f.people).toFixed(1)} days each`))));
+  const c = p.calls, m = p.meditations, l = p.listening;
+  const tile = (big, what, sub) => h('div', { class: 'tile' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what), h('div', { class: 'sub' }, ...sub));
+  $('do').replaceChildren(
+    tile(n0(c.count), 'calls with Gita', [`${secsEach(c.seconds, c.count)} on average, ${c.count ? (c.turns / c.count).toFixed(1) : '–'} replies each`]),
+    tile(n0(m.finished), 'meditations', [h('b', {}, `${pct(m.completed, m.finished)} to the end`), `, ${secsEach(m.seconds, m.finished)} on average`]),
+    tile(n0(l.count), 'chapters read aloud', [`${secsEach(l.seconds, l.count)} each`]),
+    tile(n0(p.quiz.count), 'daily quizzes done', [people(p.quiz.people)]));
+  if (!p.screens.length) $('time').replaceChildren(empty('No screen time yet', 'Try a longer period.'));
+  else {
+    const all = p.screens.reduce((n, x) => n + x.seconds, 0), max = Math.max(...p.screens.map((x) => x.seconds));
+    $('time').replaceChildren(h('div', { class: 'hrows' }, ...p.screens.slice(0, 8).map((x) =>
+      hrow(screenName(x.screen), people(x.people), x.seconds / max, mins(x.seconds), `${pct(x.seconds, all)} of all time`))));
+  }
+  const used = fs.filter((f) => f.action !== 'remind');
+  const top = used[0], low = used.filter((f) => f.action !== top.action).at(-1);
+  const line = `“${ACTION[top.action][0]}” reaches the most people (${pct(top.people, p.active)} of those active). ` +
+    (low.people / p.active < 0.15 ? `“${ACTION[low.action][0]}” is barely used (${pct(low.people, p.active)}), so either make it easier to find or stop spending on it.` : `The least used, “${ACTION[low.action][0]}”, still reaches ${pct(low.people, p.active)}.`);
+  says('use-says', line, p.active < ENOUGH ? `only ${people(p.active)} in this period` : null);
+}
+
+function renderTour(p) {
+  const top = p.funnel[0].accounts;
+  if (!top) {
+    $('tour').replaceChildren(empty('No one started the tour in this period', 'Try a longer period.'));
+    return says('tour-says', 'No one new started the tour in this period.');
+  }
+  let worst = null;
+  p.funnel.forEach((f, i) => { const lost = i ? p.funnel[i - 1].accounts - f.accounts : 0; if (lost > 0 && (!worst || lost > worst.lost)) worst = { lost, from: p.funnel[i - 1], to: f }; });
+  const si = p.signIn, pw = p.paywall;
+  const outcome = (n, what) => (n ? `${n0(n)} ${what}` : null);
+  $('tour').replaceChildren(
+    h('div', { class: 'hrows' }, ...p.funnel.map((f, i) => hrow(STEPS[f.step] ?? f.step, null, f.accounts / top, n0(f.accounts), i ? pct(f.accounts, top) + ' of those who started' : 'started'))),
+    si.seen ? h('p', { class: 'note' }, `Sign in with Apple, ${people(si.seen)} reached it. ` + ([outcome(si.done, 'signed in'), outcome(si.cancelled, 'closed Apple’s sheet'), outcome(si.failed, 'hit an error'), outcome(si.skipped, 'skipped it')].filter(Boolean).join(', ') || 'What happened there is recorded from the next build on.') + '.') : null,
+    pw.seen ? h('p', { class: 'note' }, `The plans, ${people(pw.seen)} saw them. ` + [outcome(pw.chose, 'pressed start'), outcome(pw.bought, 'started a trial or plan'), outcome(pw.cancelled, 'closed Apple’s sheet'), outcome(pw.skipped, 'skipped as testers')].filter(Boolean).join(', ') + '.') : null);
+  const at = worst?.from.step;
+  const line = !worst ? 'Everyone who started the tour finished it.'
+    : `The most people leave at ${at === 'account' ? 'Sign in with Apple' : `“${STEPS[at]}”`} (${worst.lost} of ${worst.from.accounts}). ` +
+      (at === 'account' ? 'Letting people sign in later, once they’ve felt the app, would likely keep more of them.'
+        : at === 'plans' ? 'That’s the plans screen, so it’s the price or the trial ask more than the tour.' : 'That’s the screen to fix first.');
+  says('tour-says', line, top < ENOUGH ? `only ${people(top)} started` : null);
+}
+
+function renderPay(u, p) {
+  const pay = u.pay, pw = p.paywall;
+  const plan = { year: 'Yearly', month: 'Monthly', week: 'Weekly', yearly: 'Yearly', monthly: 'Monthly', weekly: 'Weekly' };
+  const tile = (big, what, sub) => h('div', { class: 'tile' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what), sub ? h('div', { class: 'sub' }, sub) : null);
+  if (pay?.state === 'live') {
+    const mix = Object.entries(pay.plans).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${plan[k] ?? k} ${n}`).join(', ');
+    $('pay').replaceChildren(h('div', { class: 'tiles' },
+      tile(n0(pay.trialsNow), 'in their free week now'),
+      tile(n0(pay.paidNow), 'paying now', mix || null),
+      tile(pay.trialToPaid.base ? pct(pay.trialToPaid.back, pay.trialToPaid.base) : '–', 'of finished trials became paid', pay.trialToPaid.base ? `${pay.trialToPaid.back} of ${pay.trialToPaid.base}` : 'no trial has ended yet'),
+      tile(n0(pay.cancelled + pay.expired + pay.refunded), 'cancelled, ended or refunded')),
+      pay.sandbox ? h('p', { class: 'note' }, `${pay.sandbox} of these are TestFlight purchases, where no money changes hands.`) : null);
+    const t = pay.trialToPaid;
+    const line = !pay.trials ? 'No one has started a trial yet.'
+      : !t.base ? `${people(pay.trials)} started a free week. None has ended yet, so it’s too soon to know how many will pay.`
+        : `${pct(t.back, t.base)} of finished trials turned into paying people. ` + (rate(t) < 0.3 ? 'The free week isn’t convincing most people yet, so the days of the trial matter more than the price.' : 'Getting more people into a trial is now the lever.');
+    return says('pay-says', line, t.base < ENOUGH ? (pay.sandbox ? 'TestFlight purchases only' : 'too few trials to say') : null);
+  }
+  // Until the plans table lands, the plans screen itself.
+  $('pay').replaceChildren(h('div', { class: 'tiles' },
+    tile(n0(pw.seen), 'saw the plans'),
+    tile(n0(pw.bought), 'started a trial or plan', Object.entries(pw.plans).map(([k, n]) => `${plan[k] ?? k} ${n}`).join(', ') || null),
+    tile(n0(pw.cancelled), 'closed Apple’s sheet'),
+    tile(n0(pw.skipped), 'skipped (testers only)')),
+    h('p', { class: 'note' }, 'Trials turning into paid, the plan mix and cancellations come from App Store records once the plans table is set up. Testers can skip the plans, and TestFlight purchases cost nothing.'));
+  says('pay-says', !pw.seen ? 'No one has reached the plans yet.' : `${pw.bought} of ${people(pw.seen)} who saw the plans started a trial. Until the App Store build, that’s the only signal on price.`, 'TestFlight only, no real money yet');
 }
 
 function renderVersions(v) {
@@ -430,35 +607,6 @@ function renderVersions(v) {
       ? hrow(name(b), b.medianDays === null ? null : `half of those who updated did within ${b.medianDays} ${b.medianDays === 1 ? 'day' : 'days'}`, b.in7.back / b.in7.base, pct(b.in7.back, b.in7.base), `of ${b.in7.base} updated within a week`)
       : hrow(name(b), `first opened ${niceDay(b.firstSeen)}`, 0, 'too soon', 'a week hasn’t passed'))),
     h('p', { class: 'soft' }, `Updated means someone already using Gita on an older build opened this one, or a later one, within 7 days of the first person opening it. Build 62 didn’t send its number, so launches without one count as 62.`));
-}
-
-function renderTour(p) {
-  const top = p.funnel[0].accounts;
-  if (!top) return $('tour').replaceChildren(empty('No one started the tour in this period', state.period === 'all' ? 'This fills in as new people install build 62.' : 'Try a longer period.'));
-  let worst = null;
-  p.funnel.forEach((f, i) => { const lost = i ? p.funnel[i - 1].accounts - f.accounts : 0; if (lost > 0 && (!worst || lost > worst.lost)) worst = { lost, from: p.funnel[i - 1], to: f }; });
-  $('tour').replaceChildren(
-    h('div', { class: 'hrows' }, ...p.funnel.map((f, i) => hrow(STEPS[f.step] ?? f.step, null, f.accounts / top, n0(f.accounts), i ? pct(f.accounts, top) + ' of starters' : 'started'))),
-    worst ? h('p', { class: 'drop' }, h('b', {}, 'Biggest drop: '), `between “${STEPS[worst.from.step]}” and “${STEPS[worst.to.step]}”, ${worst.lost} of ${worst.from.accounts} people (${pct(worst.lost, worst.from.accounts)}) didn’t go on.`, top < 20 ? ` With only ${top} ${top === 1 ? 'person' : 'people'} so far, this can change a lot.` : '') : null);
-}
-
-function renderTime(p) {
-  if (!p.screens.length) return $('time').replaceChildren(empty('No screen time yet', state.period === 'all' ? 'This fills in as people use build 62.' : 'Try a longer period.'));
-  const all = p.screens.reduce((n, x) => n + x.seconds, 0), max = Math.max(...p.screens.map((x) => x.seconds));
-  $('time').replaceChildren(h('div', { class: 'hrows' }, ...p.screens.slice(0, 14).map((x) =>
-    hrow(screenName(x.screen), `${x.people} ${x.people === 1 ? 'person' : 'people'}, ${x.views} visits`, x.seconds / max, mins(x.seconds), `${pct(x.seconds, all)} · ${secsEach(x.seconds, x.views)} a visit`))));
-}
-
-function renderDo(p) {
-  const tile = (big, what, sub) => h('div', { class: 'tile', style: 'background:var(--wash)' }, h('div', { class: 'big' }, big), h('div', { class: 'what' }, what), h('div', { class: 'sub' }, ...sub));
-  const c = p.calls, m = p.meditations, l = p.listening, pl = p.plans;
-  const bought = pl.outcomes.done ?? 0;
-  $('do').replaceChildren(
-    tile(n0(c.count), 'calls with Gita', [h('b', {}, `${c.people} people`), ` · ${secsEach(c.seconds, c.count)} on average · ${c.count ? (c.turns / c.count).toFixed(1) : '–'} replies a call`]),
-    tile(n0(m.finished), 'guided meditations and sits', [h('b', {}, `${pct(m.completed, m.finished)} to the end`), ` · ${secsEach(m.seconds, m.finished)} on average · ${m.people} people`]),
-    tile(n0(l.count), 'chapters read aloud', [h('b', {}, `${l.people} people`), ` · ${secsEach(l.seconds, l.count)} each · ${l.count ? (l.verses / l.count).toFixed(1) : '–'} verses`]),
-    tile(n0(p.quiz.count), 'daily quizzes done', [h('b', {}, `${p.quiz.people} people`)]),
-    tile(n0(pl.people), 'people saw the plans', [h('b', {}, `${bought} started a trial or plan`), ` (${pct(bought, pl.people)})`, pl.outcomes.cancelled ? ` · ${pl.outcomes.cancelled} cancelled Apple’s sheet` : '']));
 }
 
 function countPlot(days, W, trackingStart) {
